@@ -1,0 +1,30 @@
+.venv/
+.installers/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.zagugi/
+
+# Local development notes, interview preparation and unreviewed screenshots.
+/agent.txt
+/代码输入.png
+/docs/实现原理与面试手册.md
+# Never publish credential stores or runtime databases.
+*.dpapi
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.db-wal
+*.db-shm
+

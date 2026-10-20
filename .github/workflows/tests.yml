@@ -1,0 +1,40 @@
+name: tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  unit:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.12', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pip check
+      - run: ruff check src tests
+      - run: ruff format --check src tests
+      - run: python -m pytest tests/unit -W error
+  docker:
+    runs-on: ubuntu-latest
+    env:
+      ZAGUGI_DOCKER_TESTS: '1'
+      ZAGUGI_EXECUTION_IMAGE: zagugi-python:0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - run: docker build -t zagugi-python:0.1 docker
+      - run: python -m pytest tests/integration -W error
+      - run: python -m zagugi.evaluation --output .zagugi/ci-evaluation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integration-report
+          path: .zagugi/ci-evaluation/report.json

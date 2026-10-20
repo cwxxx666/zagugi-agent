@@ -1,0 +1,70 @@
+[
+  {
+    "id": "sum-even",
+    "category": "code_generation",
+    "task_type": "generation",
+    "request": "Create solution.py with sum_even(values), summing even integers including negatives; empty input returns zero.",
+    "files": {
+      "test_visible.py": "from solution import sum_even\ndef test_example():\n    assert sum_even([1,2,3,4]) == 6\n"
+    },
+    "changes": {
+      "solution.py": "def sum_even(values):\n    return sum(x for x in values if x % 2 == 0)\n"
+    },
+    "oracle": "from solution import sum_even\ndef test_empty():\n    assert sum_even([]) == 0\ndef test_negative():\n    assert sum_even([-4,-3,0,2,2]) == 0\n"
+  },
+  {
+    "id": "repair-add",
+    "category": "debugging",
+    "task_type": "debug",
+    "request": "Fix add without changing its signature; reproduce the failing test and verify the repair.",
+    "files": {
+      "calc.py": "def add(a, b):\n    return a - b\n",
+      "test_visible.py": "from calc import add\ndef test_add():\n    assert add(2,3) == 5\n"
+    },
+    "changes": {
+      "calc.py": "def add(a, b):\n    return a + b\n"
+    },
+    "oracle": "from calc import add\ndef test_zero():\n    assert add(0,0) == 0\ndef test_negative():\n    assert add(-2,3) == 1\ndef test_float():\n    assert add(0.5,1.5) == 2\n",
+    "reproduce": true
+  },
+  {
+    "id": "refactor-clamp",
+    "category": "refactoring",
+    "task_type": "refactor",
+    "request": "Simplify clamp to a single return statement without changing behavior for valid low <= high.",
+    "files": {
+      "bounds.py": "def clamp(value, low, high):\n    if value < low:\n        return low\n    if value > high:\n        return high\n    return value\n",
+      "test_visible.py": "from bounds import clamp\ndef test_example():\n    assert clamp(5,0,3) == 3\n"
+    },
+    "changes": {
+      "bounds.py": "def clamp(value, low, high):\n    return min(high, max(low, value))\n"
+    },
+    "oracle": "import ast\nfrom pathlib import Path\nfrom bounds import clamp\ndef test_equivalence():\n    for low in range(-3,3):\n        for high in range(low,4):\n            for value in range(-5,6):\n                assert clamp(value,low,high) == sorted([low,value,high])[1]\ndef test_structure():\n    tree = ast.parse(Path(\"bounds.py\").read_text())\n    assert len(tree.body[0].body) == 1\n    assert isinstance(tree.body[0].body[0], ast.Return)\n"
+  },
+  {
+    "id": "explain-clamp",
+    "category": "code_explanation",
+    "task_type": "explanation",
+    "request": "Explain clamp and its boundary behavior without modifying files.",
+    "files": {
+      "bounds.py": "def clamp(value, low, high):\n    return min(high, max(low, value))\n"
+    },
+    "changes": {},
+    "explanation": "clamp returns low below the lower bound, high above the upper bound, and otherwise value, assuming low <= high."
+  },
+  {
+    "id": "cart-total",
+    "category": "project_tasks",
+    "task_type": "generation",
+    "request": "Add pricing.line_total(price, quantity) and cart.total(items). Items are (price, quantity) pairs; empty carts total zero. Keep the existing identity helper.",
+    "files": {
+      "pricing.py": "def identity(value):\n    return value\n",
+      "test_visible.py": "from cart import total\ndef test_cart():\n    assert total([(2,3)]) == 6\n"
+    },
+    "changes": {
+      "pricing.py": "def identity(value):\n    return value\n\ndef line_total(price, quantity):\n    return price * quantity\n",
+      "cart.py": "from pricing import line_total\n\ndef total(items):\n    return sum(line_total(price, quantity) for price, quantity in items)\n"
+    },
+    "oracle": "from pricing import identity, line_total\nfrom cart import total\ndef test_empty():\n    assert total([]) == 0\ndef test_multiple():\n    assert total([(2,3),(5,0),(0.5,4)]) == 8\ndef test_helpers():\n    assert identity(\"a\") == \"a\"\n    assert line_total(1.5,2) == 3\n"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "workload": "50 two-message exchanges, 100 context builds",
+  "baseline_seconds": 0.6005738000021665,
+  "optimized_seconds": 0.05161470000166446,
+  "speedup": 11.63571230643207,
+  "output_identical": true,
+  "limits": "Synthetic local timing; not end-to-end model latency"
+}

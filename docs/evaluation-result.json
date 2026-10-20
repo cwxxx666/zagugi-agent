@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "mode": "scripted_integration_real_docker",
+  "model_quality_evaluated": false,
+  "limits": [
+    "Fixed small public fixtures; not general coding ability",
+    "Explanation and requirement understanding need manual review"
+  ],
+  "cases": [
+    {
+      "case": "sum-even",
+      "category": "code_generation",
+      "task_id": "992ea55b-0311-4c9e-8292-47f960b7d3a9",
+      "status": "succeeded",
+      "integration_passed": true,
+      "original_unchanged": true,
+      "acceptance": {
+        "syntax_passed": true,
+        "oracle_passed": true,
+        "tests": {
+          "exit_code": 0,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "artifact_id": "b7c34979c8fc4993a69c679adc7bcadf"
+      },
+      "failure_recovered": null,
+      "usage": {
+        "model_rounds": 6,
+        "tool_calls": 5,
+        "repair_stalls": 0,
+        "active_seconds": 1.8173191999994742,
+        "reported_tokens": null,
+        "estimated_tokens": 37967
+      },
+      "wall_seconds": 4.569374900002003,
+      "requirement_understanding": null,
+      "explanation_correctness": null,
+      "tool_call_accuracy": null
+    },
+    {
+      "case": "repair-add",
+      "category": "debugging",
+      "task_id": "97fe1d26-7ea2-4fe7-889f-93473990c799",
+      "status": "succeeded",
+      "integration_passed": true,
+      "original_unchanged": true,
+      "acceptance": {
+        "syntax_passed": true,
+        "oracle_passed": true,
+        "tests": {
+          "exit_code": 0,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "artifact_id": "bdf68feb761c4d9fa38371756e6e0cb1"
+      },
+      "failure_recovered": true,
+      "usage": {
+        "model_rounds": 8,
+        "tool_calls": 7,
+        "repair_stalls": 0,
+        "active_seconds": 3.5848918999981834,
+        "reported_tokens": null,
+        "estimated_tokens": 57962
+      },
+      "wall_seconds": 6.502169200000935,
+      "requirement_understanding": null,
+      "explanation_correctness": null,
+      "tool_call_accuracy": null
+    },
+    {
+      "case": "refactor-clamp",
+      "category": "refactoring",
+      "task_id": "003f50c0-2207-4416-876e-50bf2c790fe3",
+      "status": "succeeded",
+      "integration_passed": true,
+      "original_unchanged": true,
+      "acceptance": {
+        "syntax_passed": true,
+        "oracle_passed": true,
+        "tests": {
+          "exit_code": 0,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "artifact_id": "2a8edb59836d407d86f9e32262b5c9e7"
+      },
+      "failure_recovered": null,
+      "usage": {
+        "model_rounds": 7,
+        "tool_calls": 6,
+        "repair_stalls": 0,
+        "active_seconds": 1.8600807000002533,
+        "reported_tokens": null,
+        "estimated_tokens": 47770
+      },
+      "wall_seconds": 4.7213394999998854,
+      "requirement_understanding": null,
+      "explanation_correctness": null,
+      "tool_call_accuracy": null
+    },
+    {
+      "case": "explain-clamp",
+      "category": "code_explanation",
+      "task_id": "3e12b006-dafe-44de-a920-1eb1b0a12141",
+      "status": "succeeded",
+      "integration_passed": true,
+      "original_unchanged": true,
+      "acceptance": null,
+      "failure_recovered": null,
+      "usage": {
+        "model_rounds": 4,
+        "tool_calls": 3,
+        "repair_stalls": 0,
+        "active_seconds": 0.18342410000332166,
+        "reported_tokens": null,
+        "estimated_tokens": 14457
+      },
+      "wall_seconds": 0.2661450999985391,
+      "requirement_understanding": null,
+      "explanation_correctness": null,
+      "tool_call_accuracy": null
+    },
+    {
+      "case": "cart-total",
+      "category": "project_tasks",
+      "task_id": "f49b6a7e-357a-49c3-9212-b7c373f8a036",
+      "status": "succeeded",
+      "integration_passed": true,
+      "original_unchanged": true,
+      "acceptance": {
+        "syntax_passed": true,
+        "oracle_passed": true,
+        "tests": {
+          "exit_code": 0,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0
+        },
+        "artifact_id": "16390e7dbb3347f381720fc6a5d5a3c4"
+      },
+      "failure_recovered": null,
+      "usage": {
+        "model_rounds": 8,
+        "tool_calls": 7,
+        "repair_stalls": 0,
+        "active_seconds": 1.9125863999979629,
+        "reported_tokens": null,
+        "estimated_tokens": 59098
+      },
+      "wall_seconds": 4.784215399999084,
+      "requirement_understanding": null,
+      "explanation_correctness": null,
+      "tool_call_accuracy": null
+    }
+  ],
+  "integration_passed": 5,
+  "completed": 5,
+  "total": 5
+}

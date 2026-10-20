@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=75,<83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zagugi-agent"
+version = "0.1.0"
+description = "A local coding agent with bounded execution and verified changes"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.6,<3",
+  "platformdirs>=4.3,<5",
+  "httpx>=0.28,<1",
+  "filelock>=3.17,<4",
+  "fastapi>=0.115,<0.116",
+  "anyio>=4.9,<4.10",
+  "uvicorn>=0.34,<1",
+  "typer>=0.15,<1",
+  "rich>=13.9,<15",
+]
+
+[project.scripts]
+zagugi = "zagugi.cli:app"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9", "pytest-cov>=6,<7", "ruff>=0.11,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["docker: real Docker tests; enable with ZAGUGI_DOCKER_TESTS=1"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".zagugi", ".installers"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
